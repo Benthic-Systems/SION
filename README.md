@@ -70,6 +70,18 @@ sion search --inventory output/index/candidates.jsonl --priority high
 The source URL is recorded as metadata and is never fetched. Index matches
 are name-based leads. The inventory does not establish the contents of a bundle.
 
+## Credits and license
+
+SION is available under the [MIT License](LICENSE). Game assets and
+third-party data retain their respective rights.
+
+The asset inventory workflow was informed by
+[FGOAssetsModifyTool](https://github.com/hexstr/FGOAssetsModifyTool) by hexstr.
+The local index format comes from the
+[Atlas Academy API](https://api.atlasacademy.io/docs). SION uses
+[UnityPy](https://github.com/K0lb3/UnityPy) for optional UnityFS reading.
+See [NOTICE.md](NOTICE.md) for attribution and scope.
+
 ## Tests
 
 ```sh
@@ -79,5 +91,4 @@ python -m unittest discover -s tests -t . -v
 Tests use synthetic data. Real-reader tests run when UnityPy 1.25.4 is
 installed and otherwise skip. No game files are included or needed.
 
-See [NOTICE.md](NOTICE.md) for attribution and [SECURITY.md](SECURITY.md) for
-handling untrusted inputs and outputs.
+See [SECURITY.md](SECURITY.md) for handling untrusted inputs and outputs.
