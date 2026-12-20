@@ -60,6 +60,21 @@ in-bundle references. Encrypted bundles, external streams, audio, models and
 bulk export are unsupported. A texture may be an atlas. Candidate identity
 requires visual comparison with the intended UI.
 
+## Interpreting atlas results
+
+A Texture2D can contain many unrelated UI elements. Its name or a material's
+texture scale and offset cannot establish the identity of an individual
+sprite. Inspect the Sprite or SpriteAtlas records for available texture
+pointers and rectangle metadata. The CLI does not trace material or custom
+UI component references and cannot establish runtime draw order.
+
+PNG crops normally use a top-left origin. Unity rectangle metadata commonly
+uses a bottom-left origin. For an unrotated, untrimmed texture of height H,
+a PNG box (left, top, right, bottom) maps to the Unity rectangle
+(left, H - bottom, right - left, bottom - top). Packed rotation, trimming,
+separate alpha and UI scaling can affect the displayed result. Verify the
+relevant sprite metadata and intended UI before treating a crop as confirmed.
+
 ## Search a local Atlas index
 
 ```sh
